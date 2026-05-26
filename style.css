@@ -1,0 +1,200 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #5e1d1c;
+  color: #eedebb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+input, button, .btn {
+  -webkit-app-region: no-drag;
+}
+
+#app {
+  width: 320px;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f2c042;
+  margin-bottom: 2px;
+}
+
+.session-counter {
+  font-size: 11px;
+  color: #c4a882;
+  margin-bottom: 10px;
+}
+
+.task-row {
+  margin-bottom: 12px;
+}
+
+.task-row input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #6b2a28;
+  border-radius: 8px;
+  background: #3d1211;
+  color: #eedebb;
+  font-size: 13px;
+  outline: none;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.task-row input::placeholder {
+  color: #8b6b5b;
+}
+
+.task-row input:focus {
+  border-color: #f2c042;
+}
+
+.phase-indicator {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: #f2c042;
+}
+
+.phase-indicator.break {
+  color: #c37255;
+}
+
+/* Timer Ring */
+.timer-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 16px;
+}
+
+.timer-ring svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timer-ring svg circle {
+  transition: stroke-dashoffset 1s linear;
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 42px;
+  font-weight: 700;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: #eedebb;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  background: #3d1211;
+  color: #eedebb;
+}
+
+.btn:hover {
+  background: #4a1615;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.primary {
+  background: #f2c042;
+  color: #5e1d1c;
+}
+
+.btn.primary:hover {
+  background: #e0b030;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Settings */
+.settings {
+  background: #3d1211;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0 10px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.setting-row:last-child {
+  margin-bottom: 0;
+}
+
+.setting-row label {
+  font-size: 12px;
+  color: #c4a882;
+}
+
+.setting-row label span {
+  color: #eedebb;
+  font-weight: 600;
+}
+
+.setting-row input[type="range"] {
+  width: 120px;
+  accent-color: #f2c042;
+  height: 4px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #c4a882;
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: #f2c042;
+  width: 14px;
+  height: 14px;
+}

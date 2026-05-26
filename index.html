@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1 class="title">Pomodoro</h1>
+    <div class="session-counter" id="sessionCounter">Completed: 0</div>
+
+    <div class="task-row">
+      <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off">
+    </div>
+
+    <div class="phase-indicator" id="phaseIndicator">FOCUS</div>
+
+    <div class="timer-ring">
+      <svg viewBox="0 0 200 200" width="200" height="200">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#3d1211" stroke-width="8"/>
+        <circle id="progressRing" cx="100" cy="100" r="90" fill="none"
+                stroke="#f2c042" stroke-width="8" stroke-linecap="round"
+                stroke-dasharray="565.48" stroke-dashoffset="0"
+                transform="rotate(-90 100 100)"/>
+      </svg>
+      <div class="timer-text" id="timerText">25:00</div>
+    </div>
+
+    <div class="controls">
+      <button id="btnStart" class="btn">Start</button>
+      <button id="btnPause" class="btn">Pause</button>
+      <button id="btnReset" class="btn">Reset</button>
+    </div>
+
+    <div class="settings">
+      <div class="setting-row">
+        <label>Focus <span id="workVal">25</span> min</label>
+        <input type="range" id="workSlider" min="1" max="120" value="25">
+      </div>
+      <div class="setting-row">
+        <label>Break <span id="breakVal">5</span> min</label>
+        <input type="range" id="breakSlider" min="1" max="60" value="5">
+      </div>
+      <div class="setting-row">
+        <label>Long Break <span id="longVal">15</span> min</label>
+        <input type="range" id="longBreakSlider" min="1" max="60" value="15">
+      </div>
+      <div class="setting-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="topmostToggle" checked> Always on top
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
